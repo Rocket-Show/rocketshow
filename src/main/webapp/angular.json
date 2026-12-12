@@ -25,7 +25,8 @@
               "src/favicon.ico",
               "src/favicon_16.png",
               "src/favicon_32.png",
-              "src/apple-touch-icon.png"
+              "src/apple-touch-icon.png",
+              { "glob": "engine.wasm", "input": "../resources/lighting-engine", "output": "assets/engine" }
             ],
             "styles": [
               "node_modules/font-awesome/css/font-awesome.css",
@@ -116,7 +117,8 @@
               "src/favicon.ico",
               "src/favicon_16.png",
               "src/favicon_32.png",
-              "src/apple-touch-icon.png"
+              "src/apple-touch-icon.png",
+              { "glob": "engine.wasm", "input": "../resources/lighting-engine", "output": "assets/engine" }
             ],
             "include": [
               "src/**/*.spec.ts"
