@@ -20,6 +20,8 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -47,6 +49,16 @@ class DesignerProjectJsonTest {
         when(settingsService.getSettings()).thenReturn(settings);
 
         return new DefaultDesignerService(settingsService, mock(FileFilterService.class), mock(LightingService.class));
+    }
+
+    @Test
+    void handsTheEngineTheTempoOfTheProject() throws Exception {
+        Project withTempo = DesignerJson.MAPPER.readValue("{\"name\": \"Show\", \"beatsPerMinute\": 75}", Project.class);
+        assertTrue(DesignerProjectJson.writeForEngine(withTempo).contains("\"beatsPerMinute\":75.0"));
+
+        // a project without one has none: the engine plays the default tempo
+        Project without = DesignerJson.MAPPER.readValue("{\"name\": \"Show\"}", Project.class);
+        assertFalse(DesignerProjectJson.writeForEngine(without).contains("beatsPerMinute"));
     }
 
     @Test

@@ -122,6 +122,34 @@ class DesignerHoldsTest {
     }
 
     @Test
+    void playsTheScenesWithoutACompositionAtTheTempoOfTheProject() throws Exception {
+        designerService.saveProject("""
+                {
+                  "version": 11,
+                  "name": "Scenes",
+                  "beatsPerMinute": 75,
+                  "fixtureProfiles": [],
+                  "fixtures": [],
+                  "presets": [],
+                  "scenes": [],
+                  "sceneFolders": [],
+                  "compositions": []
+                }
+                """);
+        Project scenes = designerService.getProjectByName("Scenes");
+        assertEquals(75.0, scenes.getBeatsPerMinute());
+
+        designerService.playManualScenes(scenes, List.of(), List.of(), 1);
+        assertEquals(75.0, designerService.getProgrammedBeatsPerMinute());
+        assertEquals(75.0, designerService.getBeatClock().getBeatsPerMinute());
+
+        // the composition open in the designer sets the tempo instead
+        designerService.saveProject(PROJECT.replace("\"name\": \"Show\",", "\"name\": \"Show\", \"beatsPerMinute\": 75,"));
+        designerService.playManualScenes(designerService.getProjectByName("Show"), List.of(), List.of(), 1);
+        assertEquals(90.0, designerService.getProgrammedBeatsPerMinute());
+    }
+
+    @Test
     void runsTheBeatClockAtTheTempoFromOutside() {
         designerService.setOutsideBeatsPerMinute(140.0);
 

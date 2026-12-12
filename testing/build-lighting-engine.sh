@@ -9,7 +9,7 @@
 # from it and built in a temporary folder. Needs Rust with the target wasm32-unknown-unknown.
 set -e
 
-revision=9801adfd1765365f8c3e2464a82ce0304763e3d7
+revision=2fc99b84de3173772b4ef1ab87174ffa545f5dc4
 
 engine="${1:-$(dirname "$0")/../../lighting-engine}"
 
