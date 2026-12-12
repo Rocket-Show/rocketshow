@@ -23,6 +23,10 @@ public class Project {
     private String uuid;
     private String name;
     private double masterDimmerValue = 1;
+
+    // the tempo of the project, which the scenes and the preview follow where no composition sets one (null where the
+    // project has none: the default tempo). The lighting engine reads it from the JSON it is handed.
+    private Double beatsPerMinute;
     private String selectedPresetUuid;
 
     // the step of the selected preset the designer's panels are editing

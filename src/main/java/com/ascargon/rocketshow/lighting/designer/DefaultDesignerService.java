@@ -461,11 +461,18 @@ public class DefaultDesignerService implements DesignerService {
 
     // ---- the tempo ----
 
-    // the tempo of the composition playing, or else of the composition open in the designer, like its own preview. Null
-    // without either.
+    // the tempo of the composition playing, or else of the composition open in the designer, like its own preview, or
+    // else of the project, like the lighting engine. Null without any of them.
     private Double getBeatsPerMinute() {
         Composition tempoComposition = getTempoComposition();
-        return tempoComposition == null ? null : tempoComposition.getBeatsPerMinute();
+
+        if (tempoComposition != null) {
+            return tempoComposition.getBeatsPerMinute();
+        }
+
+        Project tempoProject = project;
+        Double projectBeatsPerMinute = tempoProject == null ? null : tempoProject.getBeatsPerMinute();
+        return projectBeatsPerMinute != null && projectBeatsPerMinute > 0 ? projectBeatsPerMinute : null;
     }
 
     private Composition getTempoComposition() {
