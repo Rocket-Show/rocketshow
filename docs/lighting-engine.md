@@ -88,8 +88,9 @@ the same revision as the designer: `9801adf` since 21 November 2026, which keeps
 WebAssembly build only and works a curve out once for the fixtures it plays alike (no value changed), and `2fc99b8`
 since 12 December 2026, which plays the tempo of the project (`beatsPerMinute` of the project JSON, which `Project`
 keeps and `DesignerProjectJson` hands over) where no composition sets one (format 1.1, behaviour version 2), and
-`4ae8b91` since 27 December 2026, whose preview can fade from one scene to the next (`le_fade_scene`, which only the
-designer in the web app uses so far; no value changed).
+`239496e` since 27 December 2026: its preview can fade from one scene to the next (`le_fade_scene`, which only the
+designer in the web app uses so far), and while a scene fades over another one, the heads travel between their positions
+instead of jumping (behaviour version 3), on a timeline and for the scenes picked by hand as well.
 
 **On SPARK's hardware the gate is met** (21 November 2026, a SPARK with a Raspberry Pi Compute Module 5, 4 cores, 2 GB,
 OpenJDK 21.0.11, Rocket Show 3.3 running beside it, `engine.wasm` of `5f84480`):
