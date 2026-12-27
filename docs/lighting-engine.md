@@ -87,7 +87,9 @@ digests are the same) and the native frame times are unchanged. Rocket Show buil
 the same revision as the designer: `9801adf` since 21 November 2026, which keeps those functions apart in the
 WebAssembly build only and works a curve out once for the fixtures it plays alike (no value changed), and `2fc99b8`
 since 12 December 2026, which plays the tempo of the project (`beatsPerMinute` of the project JSON, which `Project`
-keeps and `DesignerProjectJson` hands over) where no composition sets one (format 1.1, behaviour version 2).
+keeps and `DesignerProjectJson` hands over) where no composition sets one (format 1.1, behaviour version 2), and
+`4ae8b91` since 27 December 2026, whose preview can fade from one scene to the next (`le_fade_scene`, which only the
+designer in the web app uses so far; no value changed).
 
 **On SPARK's hardware the gate is met** (21 November 2026, a SPARK with a Raspberry Pi Compute Module 5, 4 cores, 2 GB,
 OpenJDK 21.0.11, Rocket Show 3.3 running beside it, `engine.wasm` of `5f84480`):
